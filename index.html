@@ -1,0 +1,174 @@
+---
+layout: default
+title: Markdown Source Compiler
+---
+
+<section class="hero">
+  <div class="container">
+    <span class="pill">v0.1.0-dev &middot; Zero-Dependency Go 1.24</span>
+    <h1>Structured source that compiles to clean, deterministic Markdown.</h1>
+    <p>
+      <strong>mdsc</strong> turns clean <code>.mds</code> files into portable, Git-friendly
+      <code>.md</code> output&mdash;built for READMEs, technical documentation, and
+      large-scale Awesome Lists.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/mdsclang/mdsc" target="_blank" rel="noopener">View mdsc on GitHub</a>
+      <a class="btn btn-secondary" href="#compare">See Side-by-Side Example</a>
+    </div>
+    <div class="cli-box">
+      <span class="cli-prompt">$</span>mdsc build -o README.md README.mds
+    </div>
+  </div>
+</section>
+
+<section id="compare" class="section">
+  <div class="container">
+    <h2 class="section-title">Write structure. Emit pure Markdown.</h2>
+    <p class="section-sub">
+      Skip hand-aligning pipes, crafting shields.io URLs, and keeping tables of contents in sync.
+      Commit the generated <code>.md</code> so GitHub, editors, and readers see plain Markdown.
+    </p>
+    <div class="compare-grid">
+      <div class="code-card">
+        <div class="code-card-head">
+          <span>basic.mds</span>
+          <span class="badge-lang">Source (.mds)</span>
+        </div>
+        <pre><code>doc "paramc" {
+  badges [pypi("paramc"), license("MIT"), github_release("mealadev/paramc")]
+  toc = auto
+
+  section "Overview" {
+    | Declarative airframe and parameter configuration compiler for UAVs.
+    | Validates bounds and firmware compatibility in CI.
+  }
+
+  section "Installation" {
+    code bash {
+      pip install paramc
+    }
+  }
+
+  section "Flags" {
+    table ["Flag", "Description", "Default"] {
+      row "--in", "Input profile path", "profile.yaml"
+      row "--out", "Output param file", "out.param"
+      row "--check", "Validate only (CI)", "false"
+    }
+  }
+}</code></pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-card-head">
+          <span>basic.md</span>
+          <span class="badge-lang">Emitted (.md)</span>
+        </div>
+        <pre><code># paramc
+
+[![PyPI](https://img.shields.io/pypi/v/paramc)](https://pypi.org/project/paramc/) [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/mealadev/paramc)](https://github.com/mealadev/paramc/releases)
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Installation](#installation)
+- [Flags](#flags)
+
+## Overview
+
+Declarative airframe and parameter configuration compiler for UAVs.
+Validates bounds and firmware compatibility in CI.
+
+## Installation
+
+```bash
+pip install paramc
+```
+
+## Flags
+
+| Flag    | Description        | Default      |
+| ------- | ------------------ | ------------ |
+| --in    | Input profile path | profile.yaml |
+| --out   | Output param file  | out.param    |
+| --check | Validate only (CI) | false        |</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="section">
+  <div class="container">
+    <h2 class="section-title">Built for scale across repos</h2>
+    <p class="section-sub">
+      Designed to take the brittle boilerplate out of maintaining hundreds of open-source READMEs and curated lists.
+    </p>
+    <div class="feature-grid">
+      <div class="card">
+        <h3>Zero Dependencies</h3>
+        <p>Compiled with the Go 1.24 standard library alone. Drops cleanly into local terminals and GitHub Actions.</p>
+      </div>
+      <div class="card">
+        <h3>Deterministic Output</h3>
+        <p>Identical <code>.mds</code> input always produces byte-identical <code>.md</code> output, keeping git diffs minimal.</p>
+      </div>
+      <div class="card">
+        <h3>CI Drift Checks</h3>
+        <p>Run <code>mdsc build --check -o README.md README.mds</code> in CI to fail if generated docs are out of sync.</p>
+      </div>
+      <div class="card">
+        <h3>Unquoted Prose</h3>
+        <p>Prefix normal paragraphs with <code>|</code> so you never fight quote escaping while writing documentation.</p>
+      </div>
+      <div class="card">
+        <h3>Aligned Tables &amp; TOC</h3>
+        <p>Automatic column padding, pipe escaping, badge rows, <code>&lt;details&gt;</code> blocks, and nested tables of contents.</p>
+      </div>
+      <div class="card">
+        <h3>Reusable Includes</h3>
+        <p>Share footers, contributing blocks, and standard sections across files with cycle-checked <code>include</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap" class="section">
+  <div class="container">
+    <h2 class="section-title">Roadmap</h2>
+    <p class="section-sub">Focused milestones to keep the compiler small, fast, and practical.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Status</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>mdsc</code> v0.1.0-dev</td>
+            <td><span class="status-pill status-active">In Development</span></td>
+            <td>Core blocks, unquoted prose, auto-TOC, tables, badges, <code>include</code>, and <code>--check</code> mode.</td>
+          </tr>
+          <tr>
+            <td>Data imports &amp; loops</td>
+            <td><span class="status-pill">Planned</span></td>
+            <td>JSON/CSV/Loom loaders with grouping and sorting for large Awesome Lists.</td>
+          </tr>
+          <tr>
+            <td><code>mdsclang/spec</code></td>
+            <td><span class="status-pill">Planned</span></td>
+            <td>Formal <code>.mds</code> grammar and deterministic emission specification.</td>
+          </tr>
+          <tr>
+            <td><code>mdsclang/vscode-mdsc</code></td>
+            <td><span class="status-pill">Planned</span></td>
+            <td>Syntax highlighting and editor support for <code>.mds</code> files.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

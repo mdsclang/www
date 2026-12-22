@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} — {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <span class="brand-mark">.mds</span>
+        <span class="brand-name">mdsclang</span>
+      </a>
+      <nav class="nav">
+        <a href="#compare">Example</a>
+        <a href="#features">Features</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="https://github.com/mdsclang/mdsc" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 <strong>mdsclang</strong> &middot; MIT License</span>
+      <div class="footer-links">
+        <a href="https://github.com/mdsclang" target="_blank" rel="noopener">Organization</a>
+        <a href="https://github.com/mdsclang/mdsc" target="_blank" rel="noopener">mdsc</a>
+        <a href="https://github.com/mdsclang/.github" target="_blank" rel="noopener">.github</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

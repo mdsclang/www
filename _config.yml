@@ -1,0 +1,18 @@
+title: mdsclang
+tagline: Structured source that compiles to clean, deterministic Markdown.
+description: >-
+  mdsc is a zero-dependency Go 1.24 compiler that turns structured .mds source
+  files into idiomatic, Git-friendly .md output for READMEs, documentation, and
+  Awesome Lists.
+url: https://mdsclang.com
+baseurl: ""
+lang: en
+
+markdown: kramdown
+highlighter: rouge
+plugins: []
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
